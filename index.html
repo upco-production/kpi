@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Universal Packaging – Production Intelligence System V28</title>
-<!-- V28: Consumption report exact columns, KPI badge fixes, Sync Now button, 5min sync+reload, SAP Order Status removed, dept Production tab clean, Settings edit target fixed -->
+<title>Universal Packaging – Production Intelligence System V31</title>
+<!-- V31: Full mobile responsive overhaul — slide-over sidebar drawer, backdrop, 768px/480px breakpoints, KPI 2-col, charts single-col, tables scroll, settings stack, login box fluid, header compact on mobile -->
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link id="app-favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏭</text></svg>">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -162,7 +163,8 @@ tr:hover td{background:rgba(255,255,255,.02)}
 
 /* LOGIN */
 #login-page{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;align-items:center;justify-content:center}
-.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(31,111,235,.08),transparent)}
+.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(31,111,235,.08),transparent);background-size:cover;background-position:center;transition:opacity .5s}
+.login-bg-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:0}
 .login-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:40px;width:380px;position:relative;z-index:1}
 .login-logo{display:flex;align-items:center;gap:14px;margin-bottom:32px}
 .login-logo-box{width:48px;height:48px;background:linear-gradient(135deg,var(--cyan),var(--cyan2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;color:#fff}
@@ -269,9 +271,150 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .toast.info{border-left:3px solid var(--cyan2)}
 @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
 
-/* RESPONSIVE */
-@media(max-width:1200px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.charts-grid{grid-template-columns:1fr}}
-@media(max-width:900px){.form-grid{grid-template-columns:repeat(2,1fr)}.form-grid-4{grid-template-columns:repeat(2,1fr)}}
+/* =============================================
+   COMPREHENSIVE MOBILE RESPONSIVE STYLES
+   ============================================= */
+
+/* Tablet: 1200px and below */
+@media(max-width:1200px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .charts-grid{grid-template-columns:1fr}
+}
+
+/* Tablet: 900px and below */
+@media(max-width:900px){
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid-4{grid-template-columns:repeat(2,1fr)}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .header-filters{display:none}
+}
+
+/* Mobile: 768px and below */
+@media(max-width:768px){
+  :root{--sidebar:240px}
+
+  /* Body and app layout */
+  body{height:100dvh;overflow:hidden}
+  .app{position:relative;height:100dvh}
+
+  /* Sidebar becomes slide-over drawer on mobile */
+  .sidebar{
+    position:fixed;top:0;left:0;height:100dvh;z-index:400;
+    transform:translateX(-100%);transition:transform .3s ease,width .3s;
+    width:240px !important;box-shadow:4px 0 20px rgba(0,0,0,.6)
+  }
+  .sidebar.mobile-open{transform:translateX(0)}
+  .sidebar.collapsed{width:240px !important;transform:translateX(-100%)}
+  .sidebar.collapsed.mobile-open{transform:translateX(0)}
+  /* Always show text in mobile drawer */
+  .sidebar .nav-text,.sidebar .nav-badge,.sidebar .nav-label{display:block !important;opacity:1 !important}
+  .sidebar-logo .logo-text{display:block !important}
+
+  /* Mobile backdrop */
+  .mobile-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:399;backdrop-filter:blur(2px)}
+  .mobile-backdrop.show{display:block}
+
+  /* Main takes full width */
+  .main{width:100%;min-width:0}
+
+  /* Header mobile */
+  .header{padding:0 12px;height:52px;gap:8px}
+  .page-title{font-size:14px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .header-filters{display:none}
+  .header-right{gap:4px}
+  .header-right .live-badge{display:none}
+  .header-right .header-time{display:none}
+  .header-right .conn-debug{display:none}
+  .header-right .btn-outline{display:none}
+  /* Show only sync button on mobile */
+  #sync-now-btn{font-size:10px;padding:4px 8px}
+  #user-role-badge{display:none}
+
+  /* Content padding */
+  .content{padding:12px}
+
+  /* KPI grid: 2 columns on mobile */
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+  .kpi-card{padding:10px}
+  .kpi-value{font-size:22px}
+  .kpi-icon{width:28px;height:28px;font-size:14px}
+
+  /* Charts: single column */
+  .charts-grid{grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+  .chart-card{padding:12px}
+  .chart-wrap{height:160px}
+
+  /* Date filter: compact on mobile */
+  .date-filter-wrap{flex:0 0 auto}
+  .date-filter-btn{padding:5px 8px;font-size:11px}
+  .date-filter-btn span:last-child{display:none}
+  #date-filter-label{display:none}
+  .active-filter-badge{display:none}
+  /* Dropdown stays usable on mobile - wider */
+  .date-filter-dropdown{min-width:200px;max-width:90vw}
+
+  /* Tables: horizontal scroll */
+  .table-card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:600px}
+
+  /* Stats row: wrap */
+  .stats-row{flex-wrap:wrap;gap:8px}
+  .stat-box{min-width:calc(50% - 4px);flex:none}
+
+  /* Forms */
+  .form-grid{grid-template-columns:1fr !important}
+  .form-grid-2{grid-template-columns:1fr !important}
+  .form-grid-4{grid-template-columns:repeat(2,1fr) !important}
+  .form-full{grid-column:1/-1}
+
+  /* Settings layout: stack vertically */
+  .settings-layout{flex-direction:column;height:auto;gap:10px}
+  .settings-tabs{width:100% !important;flex-direction:row !important;flex-wrap:wrap;gap:4px !important}
+  .settings-tab{padding:6px 10px !important;font-size:11px !important}
+  .settings-content{max-height:60vh;overflow-y:auto}
+
+  /* Modal */
+  .modal-overlay{padding:10px}
+  .modal{max-height:90dvh}
+
+  /* Login page */
+  #login-page{padding:16px}
+  .login-box{width:100%;max-width:360px;padding:28px 20px}
+  .login-logo{margin-bottom:24px}
+
+  /* Tabs: scroll horizontally */
+  .tabs{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .tab{white-space:nowrap;flex-shrink:0}
+
+  /* Filter bar */
+  .filter-bar{flex-wrap:wrap;gap:6px;padding:10px}
+  .filter-bar input,.filter-bar select{font-size:11px}
+
+  /* Source grid */
+  .source-grid{grid-template-columns:1fr}
+
+  /* Date filter dropdown: full-width */
+  .date-filter-dropdown{min-width:180px;left:0;right:auto}
+
+  /* Month picker overlay centering */
+  #month-picker-overlay{padding:16px}
+}
+
+/* Small mobile: 480px and below */
+@media(max-width:480px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+  .kpi-card{padding:8px}
+  .kpi-value{font-size:20px}
+  .kpi-label{font-size:10px}
+  .kpi-target{display:none}
+  .page-title{font-size:13px;max-width:100px}
+  .charts-grid{gap:8px}
+  .chart-wrap{height:140px}
+  .stat-box{min-width:100%}
+  .settings-tab{padding:5px 8px !important;font-size:10px !important}
+  .content{padding:8px}
+  .form-grid-4{grid-template-columns:repeat(2,1fr) !important}
+}
 
 /* LIVE SHEET DEBUG LOG */
 .debug-log-panel{background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden}
@@ -289,10 +432,11 @@ tr:hover td{background:rgba(255,255,255,.02)}
 
 <!-- LOGIN PAGE -->
 <div id="login-page">
-  <div class="login-bg"></div>
+  <div class="login-bg" id="login-bg"></div>
+  <div class="login-bg-overlay" id="login-bg-overlay" style="display:none"></div>
   <div class="login-box">
     <div class="login-logo">
-      <div class="login-logo-box">UP</div>
+      <div class="login-logo-box" id="login-logo-box">UP</div>
       <div class="login-title">
         <h1>Universal Packaging</h1>
         <p>Production Intelligence System</p>
@@ -310,6 +454,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <button class="login-btn" onclick="doLogin()">Login</button>
     <button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="preLoginSyncDiagnostics()">Test Sheet Connection / Load Users</button>
     <div style="margin-top:16px;text-align:center;font-size:11px;color:var(--text3)">© 2025 Universal Packaging (Pvt.) Ltd.</div>
+  </div>
+  <!-- Background change button (bottom-right corner) -->
+  <div style="position:absolute;bottom:16px;right:16px;z-index:10;display:flex;gap:8px;align-items:center">
+    <input type="file" id="login-bg-input" accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="handleLoginBgUpload(this)">
+    <button onclick="document.getElementById('login-bg-input').click()" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:8px;padding:6px 12px;font-size:11px;cursor:pointer;backdrop-filter:blur(8px);transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">🖼 Change Background</button>
+    <button id="login-bg-remove" onclick="removeLoginBg()" style="display:none;background:rgba(248,81,73,.15);border:1px solid rgba(248,81,73,.3);color:#f85149;border-radius:8px;padding:6px 12px;font-size:11px;cursor:pointer">✕ Remove</button>
   </div>
 </div>
 
@@ -404,7 +554,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <div class="header">
       <button class="hamburger" onclick="toggleSidebar()">☰</button>
       <div class="page-title" id="header-title">Dashboard Overview</div>
-      <!-- DATE FILTER DROPDOWN -->
+      <!-- DATE FILTER DROPDOWN (hidden on mobile via CSS, shown via .date-filter-wrap) -->
       <div class="date-filter-wrap">
         <button class="date-filter-btn active-filter" id="date-filter-btn" onclick="toggleDateDropdown()">
           <span>🗓</span><span id="date-filter-label">Today</span><span>▾</span>
@@ -440,8 +590,8 @@ tr:hover td{background:rgba(255,255,255,.02)}
       </div>
     </div>
     <!-- MONTH PICKER MODAL -->
-    <div id="month-picker-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:600;align-items:center;justify-content:center">
-      <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:12px;width:280px">
+    <div id="month-picker-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:600;align-items:center;justify-content:center;padding:16px">
+      <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:12px;width:min(280px,90vw)">
         <div class="mp-year">
           <button onclick="mpChangeYear(-1)">&#8249;</button>
           <span id="mp-year-label">2026</span>
@@ -474,6 +624,9 @@ tr:hover td{background:rgba(255,255,255,.02)}
 
 <!-- TOAST -->
 <div id="toast"></div>
+
+<!-- MOBILE BACKDROP -->
+<div class="mobile-backdrop" id="mobile-backdrop" onclick="closeMobileSidebar()"></div>
 
 <script>
 // =============================================
@@ -509,7 +662,7 @@ const APP = {
     {dept:'Printing',kpi:'Production Tons',target:350,unit:'Tons',direction:'Higher',freq:'Monthly'},
     {dept:'Lamination',kpi:'Production Tons',target:1050,unit:'Tons',direction:'Higher',freq:'Monthly'},
     {dept:'Slitting',kpi:'Production Tons',target:950,unit:'Tons',direction:'Higher',freq:'Monthly'},
-    {dept:'Bag Making',kpi:'Production PCS',target:50000,unit:'K PCS',direction:'Higher',freq:'Monthly'},
+    {dept:'Bag Making',kpi:'Production PCS',target:7000000,unit:'M PCS',direction:'Higher',freq:'Monthly'},
     {dept:'Overall',kpi:'Wastage %',target:5,unit:'%',direction:'Lower',freq:'Monthly'},
     {dept:'Overall',kpi:'NCR Count',target:10,unit:'Count',direction:'Lower',freq:'Monthly'},
     {dept:'Overall',kpi:'OEE %',target:75,unit:'%',direction:'Higher',freq:'Monthly'},
@@ -591,6 +744,7 @@ function doLogin() {
   buildMonthChips();
   startClock();
   navigate('dashboard');
+  if(typeof applyLogos==='function') applyLogos();
   toast('Login successful. Welcome, '+user.name+'!','success');
 }
 document.getElementById('login-user').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('login-pass').focus(); });
@@ -609,8 +763,63 @@ function doLogout() {
 function showError(msg){ const e=document.getElementById('login-error'); e.textContent=msg; e.style.display='block'; }
 
 // =============================================
+// LOGIN BACKGROUND FUNCTIONS
+// =============================================
+function handleLoginBgUpload(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const dataUrl = e.target.result;
+    localStorage.setItem('login_bg_image', dataUrl);
+    applyLoginBackground(dataUrl);
+    const removeBtn = document.getElementById('login-bg-remove');
+    if(removeBtn) removeBtn.style.display = 'inline-block';
+    toast('Login background updated!', 'success');
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeLoginBg(){
+  localStorage.removeItem('login_bg_image');
+  const bg = document.getElementById('login-bg');
+  if(bg){
+    bg.style.backgroundImage = '';
+    bg.style.background = 'radial-gradient(ellipse 60% 60% at 50% 50%,rgba(31,111,235,.08),transparent)';
+  }
+  const overlay = document.getElementById('login-bg-overlay');
+  if(overlay) overlay.style.display = 'none';
+  const removeBtn = document.getElementById('login-bg-remove');
+  if(removeBtn) removeBtn.style.display = 'none';
+  toast('Login background removed', 'info');
+}
+
+function applyLoginBackground(dataUrl){
+  const bg = document.getElementById('login-bg');
+  if(bg){
+    bg.style.background = `url('${dataUrl}') center/cover no-repeat`;
+  }
+  const overlay = document.getElementById('login-bg-overlay');
+  if(overlay) overlay.style.display = 'block';
+}
+
+// Apply saved login background on page load
+(function(){
+  const savedBg = localStorage.getItem('login_bg_image');
+  if(savedBg){
+    window.addEventListener('DOMContentLoaded', function(){
+      applyLoginBackground(savedBg);
+      const removeBtn = document.getElementById('login-bg-remove');
+      if(removeBtn) removeBtn.style.display = 'inline-block';
+    });
+  }
+})();
+
+// =============================================
 // CLOCK
 // =============================================
+// Apply saved logos on page load
+window.addEventListener('DOMContentLoaded', function(){ try{ if(typeof applyLogos==='function') applyLogos(); }catch(e){} });
 function startClock() {
   function tick() {
     const now = new Date();
@@ -630,14 +839,39 @@ function buildMonthChips(){
 
 function selectMonth(m){ APP.currentMonth=m; buildMonthChips(); navigate(APP.currentPage); }
 
+function isMobile(){ return window.innerWidth <= 768; }
+
+function closeMobileSidebar(){
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('mobile-backdrop');
+  if(sb) sb.classList.remove('mobile-open');
+  if(bd) bd.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
 function toggleSidebar(){
-  APP.sidebarCollapsed=!APP.sidebarCollapsed;
-  const sb=document.getElementById('sidebar');
-  sb.classList.toggle('collapsed');
+  if(isMobile()){
+    const sb = document.getElementById('sidebar');
+    const bd = document.getElementById('mobile-backdrop');
+    const isOpen = sb && sb.classList.contains('mobile-open');
+    if(isOpen){
+      closeMobileSidebar();
+    } else {
+      if(sb) sb.classList.add('mobile-open');
+      if(bd) bd.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+  } else {
+    APP.sidebarCollapsed = !APP.sidebarCollapsed;
+    const sb = document.getElementById('sidebar');
+    if(sb) sb.classList.toggle('collapsed');
+  }
 }
 
 function navigate(page) {
   APP.currentPage=page;
+  // Close mobile sidebar when navigating
+  if(isMobile()) closeMobileSidebar();
   document.querySelectorAll('.nav-item').forEach(el=>{
     const txt = el.querySelector('.nav-text');
     if(txt) el.classList.toggle('active', txt.textContent.toLowerCase().replace(/[^a-z]/g,'')=== page.toLowerCase());
@@ -736,6 +970,10 @@ function dashboardPeriodLine(){
 function renderDashboard(container) {
   const periodLine = dashboardPeriodLine();
 
+  // Ensure Bag Making (and Lamination/Slitting) rows have correct production values
+  // normalizeLSBMRows sets r.production = PCS for Bag Making, KG for others
+  if(typeof normalizeLSBMRows === 'function') try{ normalizeLSBMRows(); }catch(e){}
+
   // IMPORTANT:
   // This dashboard patch does NOT touch or replace the existing live sheet fetching engine.
   // It only reads from the already-normalized live arrays created by the working V4 engine:
@@ -780,10 +1018,28 @@ function renderDashboard(container) {
     return n(row.productionKg || row.PRODUCTION_KG || row.production || 0);
   }
   function prodTonsForDept(dep, m=month){
-    return deptRows(dep,m).reduce((a,r)=>a+prodKg(r),0) / 1000;
+    const rows = (m === month)
+      ? getMonthData(dep)
+      : (APP.productionData||[]).filter(r => r.month===m && r.dept===dep);
+    return rows.reduce((a,r)=>a+prodKg(r),0) / 1000;
   }
   function bagPcsForMonth(m=month){
-    return deptRows('Bag Making',m).reduce((a,r)=>a+n(r.productionPcs || r.PRODUCTION_PCS || r.production || 0),0);
+    // Use getMonthData (same as Bag Making dept page) - respects active date filter
+    const rows = (m === month)
+      ? getMonthData('Bag Making')
+      : (APP.productionData||[]).filter(r => r.month===m && r.dept==='Bag Making');
+    return rows.reduce((a,r)=>{
+      let v = n(r.production || r.productionPcs || r.PRODUCTION_PCS || 0);
+      if(!v){
+        for(const k of Object.keys(r)){
+          const ku=String(k).toUpperCase();
+          if((ku.includes('PCS')||ku.includes('PIECE')||ku.includes('BAGS')||ku.includes('POUCHES'))&&!ku.includes('WASTE')&&!ku.includes('PCT')){
+            const nv=n(r[k]); if(nv>0){v=nv;break;}
+          }
+        }
+      }
+      return a+v;
+    },0);
   }
   function totalDispatchKg(colIndex, names, m=month){
     return rowsMonth(APP.dispatchData||[], m).reduce((a,r)=>{
@@ -828,7 +1084,7 @@ function renderDashboard(container) {
   const printTrend = months6.map(m=>parseFloat(prodTonsForDept('Printing',m).toFixed(2)));
   const lamTrend   = months6.map(m=>parseFloat(prodTonsForDept('Lamination',m).toFixed(2)));
   const slitTrend  = months6.map(m=>parseFloat(prodTonsForDept('Slitting',m).toFixed(2)));
-  const bagTrend   = months6.map(m=>Math.round(bagPcsForMonth(m)/100)/10);
+  const bagTrend   = months6.map(m=>{ const v=bagPcsForMonth(m); return v>0 ? Math.round(v/1000) : 0; }); // K PCS
   const wasteTrend = months6.map(m=>{
     const md=(APP.productionData||[]).filter(x=>x.month===m && x.dept!=='Bag Making');
     const wp=md.reduce((a,r)=>a+prodKg(r),0);
@@ -846,7 +1102,7 @@ function renderDashboard(container) {
       <div class="kpi-card cyan" onclick="navigate('printing')">
         <div class="kpi-card-head">
           <div class="kpi-icon" style="background:rgba(57,208,216,.1)">🖨</div>
-          <div class="kpi-badge ${printChg>=0?'up':'down'}">${printChg>=0?'▲':'▼'} ${Math.abs(printChg).toFixed(1)}%</div>
+          <div class="kpi-badge ${printTons>=350?'up':'down'}">${printTons>=350?'▲':'▼'} ${Math.abs(((printTons/350)*100)-100).toFixed(1)}%</div>
         </div>
         <div class="kpi-value">${fmtTons(printTons)}</div>
         <div class="kpi-label">Printing (Tons)</div>
@@ -856,7 +1112,7 @@ function renderDashboard(container) {
       <div class="kpi-card green" onclick="navigate('lamination')">
         <div class="kpi-card-head">
           <div class="kpi-icon" style="background:rgba(63,185,80,.1)">🔗</div>
-          <div class="kpi-badge ${lamChg>=0?'up':'down'}">${lamChg>=0?'▲':'▼'} ${Math.abs(lamChg).toFixed(1)}%</div>
+          <div class="kpi-badge ${lamTons>=1050?'up':'down'}">${lamTons>=1050?'▲':'▼'} ${Math.abs(((lamTons/1050)*100)-100).toFixed(1)}%</div>
         </div>
         <div class="kpi-value">${fmtTons(lamTons)}</div>
         <div class="kpi-label">Lamination (Tons)</div>
@@ -873,14 +1129,14 @@ function renderDashboard(container) {
         <div class="kpi-target">Target: <span>950</span></div>
         <div class="kpi-progress"><div class="kpi-progress-bar" style="width:${targetProgress(slitTons,950)}%;background:linear-gradient(90deg,#a371f7,#d2a8ff)"></div></div>
       </div>
-      <div class="kpi-card orange" onclick="navigate('bagmaking')">
+      <div class="kpi-card orange" onclick="navigate('bagmaking')" style="cursor:pointer" title="Go to Bag Making">
         <div class="kpi-card-head">
           <div class="kpi-icon" style="background:rgba(240,136,62,.1)">👜</div>
           <div class="kpi-badge ${bagPcs>=7000000?'up':'down'}">${bagPcs>=7000000?'▲':'▼'} ${Math.abs(((bagPcs/7000000)*100)-100).toFixed(1)}%</div>
         </div>
-        <div class="kpi-value">${(bagPcs/1000000).toFixed(2)}M</div>
+        <div class="kpi-value">${(bagPcs/1000).toFixed(0)}K</div>
         <div class="kpi-label">Bag Making (PCS)</div>
-        <div class="kpi-target">Target: <span>7.00M</span></div>
+        <div class="kpi-target">Target: <span>7.00M PCS</span></div>
         <div class="kpi-progress"><div class="kpi-progress-bar" style="width:${targetProgress(bagPcs,7000000)}%;background:linear-gradient(90deg,#f0883e,#ffc53d)"></div></div>
       </div>
       <div class="kpi-card red" onclick="navigate('quality')">
@@ -1020,7 +1276,7 @@ function renderDashboard(container) {
     APP.chartInstances.print = new Chart(document.getElementById('chart-print-trend'),{type:'bar',data:{labels:months6,datasets:[{label:'Printing Tons',data:printTrend,backgroundColor:'rgba(57,208,216,.75)',borderRadius:4}]},options:cOpts});
     APP.chartInstances.lam = new Chart(document.getElementById('chart-lam-trend'),{type:'bar',data:{labels:months6,datasets:[{label:'Lamination Tons',data:lamTrend,backgroundColor:'rgba(63,185,80,.75)',borderRadius:4}]},options:cOpts});
     APP.chartInstances.slit = new Chart(document.getElementById('chart-slit-trend'),{type:'bar',data:{labels:months6,datasets:[{label:'Slitting Tons',data:slitTrend,backgroundColor:'rgba(163,113,247,.75)',borderRadius:4}]},options:cOpts});
-    APP.chartInstances.bag = new Chart(document.getElementById('chart-bag-trend'),{type:'bar',data:{labels:months6,datasets:[{label:'Bag Making K PCS',data:bagTrend,backgroundColor:'rgba(240,136,62,.75)',borderRadius:4}]},options:cOpts});
+    APP.chartInstances.bag = new Chart(document.getElementById('chart-bag-trend'),{type:'bar',data:{labels:months6,datasets:[{label:'Bag Making M PCS',data:bagTrend,backgroundColor:'rgba(240,136,62,.75)',borderRadius:4}]},options:cOpts});
     APP.chartInstances.waste = new Chart(document.getElementById('chart-waste-trend'),{type:'bar',data:{labels:months6,datasets:[{label:'Net Wastage %',data:wasteTrend,backgroundColor:wasteTrend.map(v=>v<=5?'rgba(63,185,80,.7)':'rgba(248,81,73,.7)'),borderRadius:4},{label:'Target 5%',data:months6.map(()=>5),type:'line',borderColor:'#f0883e',borderDash:[4,4],pointRadius:0,borderWidth:1.5,backgroundColor:'transparent'}]},options:{...legendOpts}});
 
     const allDepts=['Printing','Lamination','Slitting','Bag Making'];
@@ -1091,7 +1347,7 @@ function showRecord(id){
       ${detailRow('Machine',r.machine)} ${detailRow('SAP SFG No',r.sapSFG||'—')}
       ${detailRow('SAP PO',r.sapPO)} ${detailRow('Job Name',r.job)}
       ${detailRow('Customer',r.customer)} ${detailRow('Department',r.dept)}
-      ${detailRow('Production',r.production+(r.dept==='Bag Making'?' PCS':' Tons'))}
+      ${detailRow('Production',r.dept==='Bag Making'?(r.production/1000000).toFixed(2)+'M PCS':r.production+' Tons')}
       ${detailRow('Production (KG est.)',r.dept==='Bag Making'?(r.production*0.12).toFixed(0)+' KG':(r.production*1000).toFixed(0)+' KG')}
       ${detailRow('Waste KG',r.waste+' KG')} ${detailRow('Waste %',r.wastePercent+'%')}
       ${detailRow('Total Downtime (min)',r.downtime+' min')} ${detailRow('Downtime (hours)',(r.downtime/60).toFixed(2)+' h')}
@@ -1224,12 +1480,7 @@ function renderInkOverview() {
         <div class="kpi-target">This month</div>
         <div class="kpi-progress"><div class="kpi-progress-bar" style="width:100%;background:var(--green)"></div></div>
       </div>
-      <div class="kpi-card pink">
-        <div class="kpi-card-head"><div class="kpi-icon" style="background:rgba(247,120,186,.1)">🏭</div></div>
-        <div class="kpi-value">${[...new Set(d.map(r=>r.VENDOR))].length}</div><div class="kpi-label">Active Vendors</div>
-        <div class="kpi-target">Ink suppliers</div>
-        <div class="kpi-progress"><div class="kpi-progress-bar" style="width:100%;background:var(--pink)"></div></div>
-      </div>
+
     </div>
     
     <!-- CHARTS -->
@@ -1721,7 +1972,7 @@ function renderDeptPage(container, dept) {
     </div>
     <div id="dept-tab-content">
       <div class="stats-row">
-        <div class="stat-box"><div class="label">Total Production</div><div class="value">${dept==='Bag Making'?(total/1000).toFixed(1)+'K':total.toFixed(1)}</div><div class="sub">${unit} — ${APP.currentMonth}</div></div>
+        <div class="stat-box"><div class="label">Total Production</div><div class="value">${dept==='Bag Making'?(total/1000000).toFixed(2)+'M':total.toFixed(1)}</div><div class="sub">${unit} — ${APP.currentMonth}</div></div>
         <div class="stat-box"><div class="label">Total Waste</div><div class="value" style="color:${wasteP<=5?'var(--green)':'var(--red)'}">${totalWaste.toFixed(1)}</div><div class="sub">KG — ${wasteP.toFixed(2)}%</div></div>
         <div class="stat-box"><div class="label">Avg EE</div><div class="value" style="color:${eeAvg>=75?'var(--green)':'var(--yellow)'}">${eeAvg.toFixed(1)}%</div><div class="sub">Target ≥ 80%</div></div>
         <div class="stat-box"><div class="label">Avg OEE</div><div class="value" style="color:${oeeAvg>=65?'var(--green)':'var(--yellow)'}">${oeeAvg.toFixed(1)}%</div><div class="sub">Target ≥ 75%</div></div>
@@ -2131,7 +2382,7 @@ function renderEffCenterDept(dept){
     
     <!-- KPI CARDS -->
     <div class="kpi-grid" style="margin-bottom:16px">
-      <div class="kpi-card cyan"><div class="kpi-card-head"><div class="kpi-icon" style="background:rgba(57,208,216,.1)">📦</div></div><div class="kpi-value">${dept==='Bag Making'?(totalProd/1000).toFixed(1)+'K':totalProd.toFixed(1)}</div><div class="kpi-label">${dept} ${unit}</div></div>
+      <div class="kpi-card cyan"><div class="kpi-card-head"><div class="kpi-icon" style="background:rgba(57,208,216,.1)">📦</div></div><div class="kpi-value">${dept==='Bag Making'?(totalProd/1000000).toFixed(2)+'M':totalProd.toFixed(1)}</div><div class="kpi-label">${dept} ${unit}</div></div>
       <div class="kpi-card ${wasteP<=5?'green':'red'}"><div class="kpi-card-head"><div class="kpi-icon" style="background:rgba(63,185,80,.1)">♻</div></div><div class="kpi-value">${wasteP.toFixed(2)}%</div><div class="kpi-label">Production Waste %</div></div>
       <div class="kpi-card orange"><div class="kpi-card-head"><div class="kpi-icon" style="background:rgba(240,136,62,.1)">⏱</div></div><div class="kpi-value">${(totalDT/60).toFixed(1)}h</div><div class="kpi-label">Technical Downtime</div></div>
       <div class="kpi-card blue"><div class="kpi-card-head"><div class="kpi-icon" style="background:rgba(31,111,235,.1)">▶</div></div><div class="kpi-value">${runJobs}</div><div class="kpi-label">Running Jobs</div></div>
@@ -2743,7 +2994,7 @@ function renderAllDataDept(){
       return `<tr>
         <td><span class="dept-dot" style="background:${deptColor(dep)}"></span><b>${dep}</b></td>
         <td>${d.length}</td>
-        <td style="font-weight:600">${(prod/1000).toFixed(1)}${dep==='Bag Making'?'K PCS':'T'}</td>
+        <td style="font-weight:600">${dep==='Bag Making'?(prod/1000000).toFixed(2)+'M PCS':(prod/1000).toFixed(1)+'T'}</td>
         <td style="color:var(--red)">${(waste/1000).toFixed(1)}T</td>
         <td style="color:${ee>=75?'var(--green)':'var(--yellow)'}">${ee}%</td>
         <td>${oee}%</td>
@@ -3024,6 +3275,18 @@ function renderSettingsTheme(){
         <div style="width:40px;height:40px;border-radius:8px;background:${APP.settings.accentColor};border:1px solid #444"></div>
         <span style="font-size:11px;color:var(--text3)">BG / Card / Accent</span>
       </div>
+    </div>
+    <div style="margin-top:20px">
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Login Page Background</div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        ${(()=>{const saved=localStorage.getItem('login_bg_image');return saved?`<div style="width:120px;height:70px;border-radius:8px;border:1px solid var(--border2);background:url('${saved}') center/cover no-repeat;flex-shrink:0"></div>`:`<div style="width:120px;height:70px;border-radius:8px;border:1px dashed var(--border2);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:11px;flex-shrink:0">No image set</div>`;})()}
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <input type="file" id="settings-bg-input" accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="(function(f){if(!f)return;const r=new FileReader();r.onload=function(e){localStorage.setItem('login_bg_image',e.target.result);applyLoginBackground(e.target.result);document.getElementById('login-bg-remove').style.display='inline-block';toast('Login background saved!','success');renderSettingsTheme();};r.readAsDataURL(f);})(this.files[0])">
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('settings-bg-input').click()">🖼 Upload Background Image</button>
+          <button class="btn btn-outline btn-sm" onclick="removeLoginBg();renderSettingsTheme();" style="color:var(--red);border-color:rgba(248,81,73,.4)">✕ Remove Background</button>
+          <div style="font-size:10px;color:var(--text3)">Recommended: 1920×1080 JPG/PNG. Persists across sessions.</div>
+        </div>
+      </div>
     </div>`;
   // Sync color pickers with text inputs
   ['bgColor','cardColor','accentColor','sidebarColor','headerColor','borderColor'].forEach(k=>{
@@ -3138,28 +3401,144 @@ function saveScriptUrl(){
 
 function renderSettingsLogo(){
   const c=document.getElementById('settings-panel');
+  const savedBg = localStorage.getItem('login_bg_image');
   c.innerHTML=`
-    <h3 style="font-family:'Rajdhani',sans-serif;margin-bottom:16px">Logo / Favicon</h3>
+    <h3 style="font-family:'Rajdhani',sans-serif;margin-bottom:4px">Logo / Favicon</h3>
+    <p style="font-size:11px;color:var(--text3);margin-bottom:16px">Upload logos here. Changes are saved to your browser and applied instantly.</p>
     <div class="form-grid-2">
-      ${logoUploader('Company Logo','main-logo')}
-      ${logoUploader('Login Logo','login-logo')}
+      ${logoUploader('Company Logo (Sidebar)','main-logo')}
+      ${logoUploader('Login Page Logo','login-logo')}
       ${logoUploader('Report Logo','report-logo')}
       ${logoUploader('Favicon','favicon')}
+    </div>
+    <div style="margin-top:20px">
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:12px">Login Page Background</div>
+      <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div style="width:160px;height:90px;border-radius:8px;border:1px solid var(--border2);flex-shrink:0;overflow:hidden;${savedBg?`background:url('${savedBg}') center/cover no-repeat`:'background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:11px'}">
+          ${savedBg?'':`<span>No background set</span>`}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <input type="file" id="logo-bg-input" accept=".jpg,.jpeg,.png,.webp" style="display:none" onchange="(function(f){if(!f)return;const r=new FileReader();r.onload=function(e){localStorage.setItem('login_bg_image',e.target.result);applyLoginBackground(e.target.result);document.getElementById('login-bg-remove').style.display='inline-block';toast('Login background saved!','success');renderSettingsLogo();};r.readAsDataURL(f);})(this.files[0])">
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('logo-bg-input').click()">🖼 Upload Background</button>
+          <button class="btn btn-outline btn-sm" onclick="removeLoginBg();renderSettingsLogo();" style="color:var(--red);border-color:rgba(248,81,73,.4)">✕ Remove Background</button>
+          <div style="font-size:10px;color:var(--text3);max-width:200px">Recommended: 1920×1080 JPG/PNG.<br>Displayed on the login screen behind the login box.</div>
+        </div>
+      </div>
     </div>`;
 }
 
 function logoUploader(label,id){
+  const saved = localStorage.getItem('logo_'+id);
+  const previewHtml = saved
+    ? `<img id="${id}-preview" src="${saved}" style="width:80px;height:80px;object-fit:contain;border-radius:8px;border:1px solid var(--border2);margin-bottom:10px;cursor:pointer" onclick="document.getElementById('${id}-input').click()">`
+    : `<div id="${id}-preview" style="width:80px;height:80px;background:var(--bg3);border:1px dashed var(--border2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px;cursor:pointer" onclick="document.getElementById('${id}-input').click()">🖼</div>`;
   return `<div class="chart-card">
     <div style="font-weight:600;margin-bottom:8px">${label}</div>
-    <div style="width:80px;height:80px;background:var(--bg3);border:1px dashed var(--border2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px;cursor:pointer" onclick="document.getElementById('${id}-input').click()">🖼</div>
+    ${previewHtml}
     <input type="file" id="${id}-input" accept=".png,.jpg,.webp,.ico" style="display:none" onchange="handleLogoUpload('${id}',this)">
     <div style="display:flex;gap:6px">
       <button class="btn btn-outline btn-sm" onclick="document.getElementById('${id}-input').click()">Upload</button>
-      <button class="btn btn-outline btn-sm" onclick="toast('Downloading ${label}...','info')">Download</button>
+      <button class="btn btn-outline btn-sm" onclick="clearLogo('${id}')">Remove</button>
     </div>
   </div>`;
 }
-function handleLogoUpload(id,input){if(input.files[0])toast(`${id} uploaded successfully`,'success');}
+function handleLogoUpload(id,input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const dataUrl = e.target.result;
+    localStorage.setItem('logo_'+id, dataUrl);
+    // Update preview in settings panel
+    const prev = document.getElementById(id+'-preview');
+    if(prev){
+      const img = document.createElement('img');
+      img.id = id+'-preview';
+      img.src = dataUrl;
+      img.style.cssText = 'width:80px;height:80px;object-fit:contain;border-radius:8px;border:1px solid var(--border2);margin-bottom:10px;cursor:pointer;display:block';
+      img.onclick = function(){ document.getElementById(id+'-input').click(); };
+      prev.parentNode.replaceChild(img, prev);
+    }
+    applyLogos();
+    toast((id==='favicon'?'Favicon':id.replace(/-/g,' '))+' updated successfully','success');
+  };
+  reader.readAsDataURL(file);
+}
+function clearLogo(id){
+  localStorage.removeItem('logo_'+id);
+  const prev = document.getElementById(id+'-preview');
+  if(prev){
+    const div = document.createElement('div');
+    div.id = id+'-preview';
+    div.style.cssText = 'width:80px;height:80px;background:var(--bg3);border:1px dashed var(--border2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px;cursor:pointer';
+    div.innerHTML = '🖼';
+    div.onclick = function(){ document.getElementById(id+'-input').click(); };
+    prev.parentNode.replaceChild(div, prev);
+  }
+  applyLogos();
+  toast(id.replace(/-/g,' ')+' removed','info');
+}
+function applyLogos(){
+  const mainLogo   = localStorage.getItem('logo_main-logo');
+  const loginLogo  = localStorage.getItem('logo_login-logo');
+  const faviconUrl = localStorage.getItem('logo_favicon');
+
+  // ── Sidebar: replace logo-box with img (or restore default) ──
+  const sidebarLogo = document.querySelector('.sidebar-logo');
+  if(sidebarLogo){
+    const logoText = sidebarLogo.querySelector('.logo-text');
+    if(mainLogo){
+      // Remove existing logo-box if present
+      const logoBox = sidebarLogo.querySelector('.logo-box');
+      if(logoBox) logoBox.remove();
+      // Create or update sidebar logo img
+      let imgEl = sidebarLogo.querySelector('.sidebar-logo-img');
+      if(!imgEl){
+        imgEl = document.createElement('img');
+        imgEl.className = 'sidebar-logo-img';
+        imgEl.style.cssText = 'height:36px;width:36px;object-fit:contain;border-radius:8px;flex-shrink:0';
+        if(logoText) sidebarLogo.insertBefore(imgEl, logoText);
+        else sidebarLogo.prepend(imgEl);
+      }
+      imgEl.src = mainLogo;
+    } else {
+      // Remove custom img and restore default logo-box
+      const existingImg = sidebarLogo.querySelector('.sidebar-logo-img');
+      if(existingImg) existingImg.remove();
+      if(!sidebarLogo.querySelector('.logo-box')){
+        const lb = document.createElement('div');
+        lb.className = 'logo-box';
+        lb.textContent = (APP.settings && APP.settings.shortName) || 'UP';
+        if(logoText) sidebarLogo.insertBefore(lb, logoText);
+        else sidebarLogo.prepend(lb);
+      }
+    }
+  }
+
+  // ── Login page logo ──
+  const loginLogoBox = document.querySelector('#login-page .login-logo-box');
+  if(loginLogoBox){
+    const src = loginLogo || mainLogo;
+    if(src){
+      loginLogoBox.style.padding = '0';
+      loginLogoBox.innerHTML = `<img src="${src}" style="width:100%;height:100%;object-fit:contain;border-radius:10px;display:block">`;
+    } else {
+      loginLogoBox.style.padding = '';
+      loginLogoBox.innerHTML = (APP.settings && APP.settings.shortName) || 'UP';
+    }
+  }
+
+  // ── Favicon ──
+  if(faviconUrl){
+    let link = document.querySelector("link[rel~='icon']");
+    if(!link){
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.href = faviconUrl;
+  }
+}
 
 function renderSettingsTargets(){
   const c=document.getElementById('settings-panel');
@@ -3783,7 +4162,7 @@ const SHEET_ENDPOINTS = {
 const MASTER_STATUS = { system:'Local', planning:'Local', production:'Local', material:'Local', wip:'Local', ink:'Local' };
 const DEPT_DETAIL_FIELDS = {
   'Printing':['PRODUCTION_DATE','SHIFT','SHIFT_INCHARGE','SAP_STATUS','MACHINE_NO','SAP_SFG_NO','JOB_NAME','JOB_SETTING','TOTAL_JOB_TIME_MIN','PRODUCTION_KG','PRODUCTION_METER','PRODUCTION_MIN','AVERAGE_SPEED','RHI','EE_PCT','OEE_PCT','PROCESS_WASTE','PLAIN_WASTE','APPROVAL_WASTE','SHADE_CARD_WASTE','TECHNICAL_WASTE','TOTAL_WASTE_KG','TOTAL_WASTE_PCT','PROCESS_DOWNTIME_MIN','APPROVAL_DOWNTIME_MIN','MECHANICAL_DOWNTIME_MIN','ELECTRICAL_DOWNTIME_MIN','UTILITIES_DOWNTIME_MIN','PREVENTIVE_MAINTENANCE_MIN','TOTAL_TECHNICAL_DOWNTIME_MIN','PLANNING_DOWNTIME_MIN','UNPLANNED_DOWNTIME_MIN','SAP_MATERIAL_CODE','SUBSTRATE','MATERIAL_SIZE','THICKNESS','NET_RAW_MATERIAL_CONSUMED','REMARKS','CREATED_BY','CREATED_AT'],
-  'Lamination':['PRODUCTION_DATE','SHIFT','SHIFT_INCHARGE','SAP_STATUS','MACHINE_NO','SAP_SFG_NO','JOB_NAME','LAMINATION','JOB_SETTING','TOTAL_JOB_TIME_MIN','PRODUCTION_KG','PRODUCTION_METER','PRODUCTION_RUNNING_MIN','AVERAGE_SPEED','RHI','EE_PCT','OEE_PCT','PROCESS_WASTE','PLAIN_WASTE','TECHNICAL_WASTE','TOTAL_WASTE','TOTAL_WASTE_PCT','PROCESS_DOWNTIME_MIN','APPROVAL_DOWNTIME_MIN','MECHANICAL_DOWNTIME_MIN','ELECTRICAL_DOWNTIME_MIN','UTILITIES_DOWNTIME_MIN','PREVENTIVE_MAINTENANCE_MIN','TOTAL_TECHNICAL_DOWNTIME_MIN','PLANNING_DOWNTIME_MIN','UNPLANNED_DOWNTIME_MIN','SAP_MATERIAL_CODE','SUBSTRATE','MATERIAL_SIZE','THICKNESS','NET_RAW_MATERIAL_CONSUMED_KG','ADHESIVE_CONSUMED_KG','REMARKS','CREATED_BY','CREATED_AT'],
+  'Lamination':['PRODUCTION_DATE','SHIFT','SHIFT_INCHARGE','SAP_STATUS','MACHINE_NO','SAP_SFG_NO','JOB_NAME','LAMINATION','TOTAL_JOB_TIME_MIN','PRODUCTION_KG','PRODUCTION_METER','PRODUCTION_RUNNING_MIN','AVERAGE_SPEED_MM','RHI','EE_PCT','OEE_PCT','PROCESS_WASTE','PLAIN_WASTE','TECHNICAL_WASTE','TOTAL_WASTE','TOTAL_WASTE_PCT','PROCESS_DOWNTIME_MIN','APPROVAL_DOWNTIME_MIN','MECHANICAL_DOWNTIME_MIN','ELECTRICAL_DOWNTIME_MIN','UTILITIES_DOWNTIME_MIN','PREVENTIVE_MAINTENANCE_MIN','TOTAL_TECHNICAL_DOWNTIME_MIN','PLANNING_DOWNTIME_MIN','UNPLANNED_DOWNTIME_MIN','SAP_MATERIAL_CODE','SUBSTRATE','MATERIAL_SIZE','THICKNESS','NET_RAW_MATERIAL_CONSUMED_KG','ADHESIVE_CONSUMED_KG','REMARKS'],
   'Slitting':['PRODUCTION_DATE','SHIFT','SHIFT_INCHARGE','SAP_STATUS','MACHINE_NO','SAP_SFG_NO','JOB_NAME','NO_OF_JOB_SETTING','TOTAL_JOB_TIME_MIN','PRODUCTION_KG','PRODUCTION_METER','PRODUCTION_RUNNING_MIN','AVERAGE_SPEED','RHI','EE_PCT','OEE_PCT','TRIM_WASTE','EXTRA_TRIM_WASTE','PROCESS_WASTE','PRINT_WASTE','LAMINATION_WASTE','TECHNICAL_WASTE','TOTAL_WASTE','TOTAL_WASTE_PCT','PROCESS_DOWNTIME_MIN','MECHANICAL_DOWNTIME_MIN','ELECTRICAL_DOWNTIME_MIN','UTILITIES_DOWNTIME_MIN','PREVENTIVE_MAINTENANCE_MIN','TOTAL_TECHNICAL_DOWNTIME_MIN','PLANNING_DOWNTIME_MIN','UNPLANNED_DOWNTIME_MIN','MOTHER_REEL_INPUT','REMARKS','CREATED_BY','CREATED_AT'],
   'Bag Making':['PRODUCTION_DATE','SHIFT','SHIFT_INCHARGE','SAP_STATUS','MACHINE_NO','SAP_SFG_NO','JOB_NAME','NO_OF_JOB_SETTING','TOTAL_JOB_TIME_MIN','PRODUCTION_PCS','PRODUCTION_KG','PRODUCTION_METER','PRODUCTION_RUNNING_MIN','AVERAGE_SPEED','RHI','EE_PCT','OEE_PCT','JOB_SETTING_KG','PROCESS_WASTAGE_KG','SORTING_WASTE_KG','PUNCH_WASTE_KG','TRIM_WASTE_KG','SLITTING_WASTE_KG','PRINTING_WASTE_KG','LAMINATE_WASTE_KG','TOTAL_WASTE_KG','TOTAL_WASTE_PCT','WASTAGE_IN_PCS','TOTAL_PCS_WASTE_PCT','TECHNICAL_WASTE_KG','PROCESS_DOWNTIME_MIN','MECHANICAL_DOWNTIME_MIN','ELECTRICAL_DOWNTIME_MIN','UTILITIES_DOWNTIME_MIN','PREVENTIVE_MAINTENANCE_MIN','TOTAL_TECHNICAL_DOWNTIME_MIN','PLANNING_DOWNTIME_MIN','UNPLANNED_DOWNTIME_MIN','INPUT_MATERIAL_KG','ZIPPER_WEIGHT','SIDE_GUSSET_WEIGHT','REMARKS','CREATED_BY','CREATED_AT']
 };
@@ -3831,7 +4210,7 @@ function normalizeProductionRow(row){
     date: iso, machine: row.MACHINE_NO||row.Machine||row.machine||'', shift: row.SHIFT||row.Shift||row.shift||'',
     incharge: row.SHIFT_INCHARGE||row.Incharge||row.incharge||'', sapPO: row.SAP_PO||row['SAP PO']||row.sapPO||'',
     sapSFG: row.SAP_SFG_NO||row.sapSFG||'', job: row.JOB_NAME||row.Job||row.job||'', customer: row.Customer||row.customer||'',
-    production: dept==='Bag Making' ? +(row.PRODUCTION_PCS||prodKg||0) : prodKg,
+    production: dept==='Bag Making' ? +(row.PRODUCTION_PCS||row['PRODUCTION PCS']||row.PRODUCTION_IN_PCS||row.BAG_PCS||row.OUTPUT_PCS||row.BAGS_PRODUCED||row.TOTAL_PCS||prodKg||0) : prodKg,
     productionKg: prodKg, productionMeter, productionMin, totalJobTimeMin,
     waste: wasteKg, wastePercent:r2(calcWastePct),
     downtime:dt, planningDT, ee:r2(calcEE), oee:r2(calcOEE), sapStatus: row.SAP_STATUS||row.Status||row.sapStatus||''};
@@ -3869,7 +4248,9 @@ function fieldValue(r,f,dept){
     PRODUCTION_METER: displayNumValue(r,['PRODUCTION_METER','productionMeter']),
     PRODUCTION_MIN: displayNumValue(r,['PRODUCTION_MIN','PRODUCTION_RUNNING_MIN','productionMin','runningMin']),
     PRODUCTION_RUNNING_MIN: displayNumValue(r,['PRODUCTION_RUNNING_MIN','PRODUCTION_MIN','productionMin','runningMin']),
-    AVERAGE_SPEED: displayNumValue(r,['AVERAGE_SPEED','averageSpeed']),
+    AVERAGE_SPEED: displayNumValue(r,['AVERAGE_SPEED','AVERAGE_SPEED_MM','averageSpeed']),
+    AVERAGE_SPEED_MM: displayNumValue(r,['AVERAGE_SPEED_MM','AVERAGE_SPEED','averageSpeed']),
+    LAMINATION: firstRealValue(r,['LAMINATION','lamination','LAMINATION_TYPE','laminationType']),
     RHI: displayNumValue(r,['RHI','rhi']),
     EE_PCT: displayNumValue(r,['ee','EE_CALCULATED','EE_PCT','EE']),
     OEE_PCT: displayNumValue(r,['oee','OEE_PCT','OEE']),
@@ -3922,7 +4303,7 @@ renderDeptRows = function(data,dept){
 };
 function detailHeader(dept){
   return (DEPT_DETAIL_FIELDS[dept]||DEPT_DETAIL_FIELDS.Printing).map(f=>{
-    const lbl = f==='EE_PCT'?'%EE':f==='OEE_PCT'?'%OEE':f.replace(/_/g,' ');
+    const lbl = f==='EE_PCT'?'%EE':f==='OEE_PCT'?'%OEE':f==='TOTAL_WASTE_PCT'?'%TOTAL WASTE':f==='AVERAGE_SPEED_MM'?'AVERAGE SPEED M/M':f.replace(/_/g,' ');
     return `<th style="white-space:nowrap">${lbl}</th>`;
   }).join('')+'<th>Action</th>';
 }
@@ -4084,8 +4465,8 @@ function buildDeptRequirementKPIs(dept,data){
   const ee=avg(data,'ee');
   const oee=avg(data,'oee');
   const isBag=dept==='Bag Making';
-  const prodValue=isBag?Math.round(prod).toLocaleString():prod.toFixed(1);
-  const prodLabel=dept==='Printing'?'PRODUCTION KG':(isBag?'PRODUCTION PCS':'PRODUCTION KG');
+  const prodValue=isBag?(prod/1000000).toFixed(2)+'M':prod.toFixed(1);
+  const prodLabel=dept==='Printing'?'PRODUCTION KG':(isBag?'PRODUCTION M PCS':'PRODUCTION KG');
   return `<div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
     ${metricCard(prodLabel,prodValue,FILTER_STATE?.label||APP.currentMonth,'cyan')}
     ${metricCard('PRODUCTION METERS',Math.round(meters).toLocaleString(),'Production meters','green')}
@@ -4118,7 +4499,7 @@ function renderMachineCards(dept,data){
           <span class="badge ${m.records.length?'badge-green':'badge-gray'}">${m.records.length} rows</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
-          <div><div style="font-size:10px;color:var(--text3)">Production</div><div style="font-size:14px;font-weight:700">${dept==='Bag Making'?Math.round(m.production).toLocaleString():m.production.toFixed(1)}</div></div>
+          <div><div style="font-size:10px;color:var(--text3)">Production</div><div style="font-size:14px;font-weight:700">${dept==='Bag Making'?(m.production/1000000).toFixed(2)+'M':m.production.toFixed(1)}</div></div>
           <div><div style="font-size:10px;color:var(--text3)">Waste</div><div style="font-size:14px;font-weight:700;color:var(--red)">${m.waste.toFixed(1)}</div></div>
           <div><div style="font-size:10px;color:var(--text3)">Downtime</div><div style="font-size:14px;font-weight:700;color:var(--orange)">${m.downtime}m</div></div>
           <div><div style="font-size:10px;color:var(--text3)">${rep.label}</div><div style="font-size:14px;font-weight:700;color:${rep.color}">${rep.value}</div></div>
@@ -4611,7 +4992,7 @@ function rowsFromResponse(json, key){
 }
 function normKeyRow(r){ const o={}; Object.entries(r||{}).forEach(([k,v])=>o[String(k).trim().replace(/\s+/g,'_').toUpperCase()]=v); return o; }
 function normalizeUserRow(r){ const n=normKeyRow(r); const perms=String(n.PERMISSIONS||n.PERMISSION||'').toLowerCase(); return {username:n.USERNAME||n.USER||'', password:n.PASSWORD||'', role:n.ROLE||'OPERATOR', name:n.NAME||n.USERNAME||'', dept:n.DEPARTMENT||n.DEPT||'ALL', canEdit:/edit|write|admin/.test(perms), canImport:/import|admin/.test(perms), canExport:/export|admin/.test(perms), canDelete:/delete|admin/.test(perms), status:n.STATUS||'ACTIVE'}; }
-function normalizeProdSheetRow(r){ const n=normKeyRow(r); const dept=n.DEPARTMENT||n.DEPT||n.PROCESS||'Production'; const date=n.PRODUCTION_DATE||n.DATE||''; return normalizeProductionRow(Object.assign({}, r, {id:n.ID||Date.now()+Math.random(), month:n.MONTH||keyFromISO(date)||APP.currentMonth, PRODUCTION_DATE:date, Department:dept, MACHINE_NO:n.MACHINE_NO||n.MACHINE||'', SHIFT:n.SHIFT||'', SHIFT_INCHARGE:n.SHIFT_INCHARGE||n.INCHARGE||'', SAP_STATUS:n.SAP_STATUS||n.STATUS||'', SAP_SFG_NO:n.SAP_SFG_NO||n.SFG_CODE||n.SFG||'', SAP_PO:n.SAP_PO||n.PO||'', JOB_NAME:n.JOB_NAME||n.JOB||'', PRODUCTION_KG:n.PRODUCTION_KG||n.PRODUCED_QUANTITY||n.QTY_KG||n.QUANTITY||0, PRODUCTION_PCS:n.PRODUCTION_PCS||0, PRODUCTION_METER:n.PRODUCTION_METER||n.PRODUCTION_METERS||n.METER||0, TOTAL_WASTE_KG:n.TOTAL_WASTE_KG||n.TOTAL_WASTE||n.WASTAGE||0, TOTAL_WASTE_PCT:n.TOTAL_WASTE_PCT||n.WASTAGE_PCT||0, TOTAL_TECHNICAL_DOWNTIME_MIN:n.TOTAL_TECHNICAL_DOWNTIME_MIN||n.TECHNICAL_DOWNTIME||n.DOWNTIME||0, EE_PCT:n.EE_PCT||n.EE||0, OEE_PCT:n.OEE_PCT||n.OEE||0, CREATED_BY:n.CREATED_BY||'', CREATED_AT:n.CREATED_AT||''})); }
+function normalizeProdSheetRow(r){ const n=normKeyRow(r); const dept=n.DEPARTMENT||n.DEPT||n.PROCESS||'Production'; const date=n.PRODUCTION_DATE||n.DATE||''; const pcs=(()=>{const v=Number(n.PRODUCTION_PCS||n.PRODUCED_PCS||n.BAGS_PRODUCED||n.OUTPUT_PCS||n.QTY_PCS||n.BAG_PCS||n.TOTAL_PCS||n.PIECES||n.PRODUCTION_IN_PCS||0);if(v>0)return v;for(const k of Object.keys(n)){if(k.includes('PCS')&&!k.includes('WASTE')&&!k.includes('PCT')){const nv=Number(n[k]||0);if(nv>0)return nv;}}return 0;})(); return normalizeProductionRow(Object.assign({}, r, {id:n.ID||Date.now()+Math.random(), month:n.MONTH||keyFromISO(date)||APP.currentMonth, PRODUCTION_DATE:date, Department:dept, MACHINE_NO:n.MACHINE_NO||n.MACHINE||'', SHIFT:n.SHIFT||'', SHIFT_INCHARGE:n.SHIFT_INCHARGE||n.INCHARGE||'', SAP_STATUS:n.SAP_STATUS||n.STATUS||'', SAP_SFG_NO:n.SAP_SFG_NO||n.SFG_CODE||n.SFG||'', SAP_PO:n.SAP_PO||n.PO||'', JOB_NAME:n.JOB_NAME||n.JOB||'', PRODUCTION_KG:n.PRODUCTION_KG||n.PRODUCED_QUANTITY||n.QTY_KG||n.QUANTITY||0, PRODUCTION_PCS:pcs, PRODUCTION_METER:n.PRODUCTION_METER||n.PRODUCTION_METERS||n.METER||0, TOTAL_WASTE_KG:n.TOTAL_WASTE_KG||n.TOTAL_WASTE||n.WASTAGE||0, TOTAL_WASTE_PCT:n.TOTAL_WASTE_PCT||n.WASTAGE_PCT||0, TOTAL_TECHNICAL_DOWNTIME_MIN:n.TOTAL_TECHNICAL_DOWNTIME_MIN||n.TECHNICAL_DOWNTIME||n.DOWNTIME||0, EE_PCT:n.EE_PCT||n.EE||0, OEE_PCT:n.OEE_PCT||n.OEE||0, CREATED_BY:n.CREATED_BY||'', CREATED_AT:n.CREATED_AT||''})); }
 async function syncOneSource(key){
   const cfg=ERP_SHEET_CONFIG.SOURCES[key];
   try{
@@ -5050,7 +5431,14 @@ function upNormalizeProductionByTab(r, tabName){
     PRODUCTION_DATE:date, Department:dept, MACHINE_NO:n.MACHINE_NO||n.MACHINE||'', SHIFT:n.SHIFT||'',
     SHIFT_INCHARGE:n.SHIFT_INCHARGE||n.INCHARGE||'', SAP_STATUS:n.SAP_STATUS||n.STATUS||'', SAP_SFG_NO:n.SAP_SFG_NO||n.SFG_CODE||n.SFG||'',
     SAP_PO:n.SAP_PO||n.PO||n.SAP_CODE||'', JOB_NAME:n.JOB_NAME||n.JOB||'', JOB_SETTING:n.JOB_SETTING||n.NO_OF_JOB_SETTING||0,
-    PRODUCTION_KG:n.PRODUCTION_KG||n.PRODUCED_QUANTITY||n.QTY_KG||n.QUANTITY||0, PRODUCTION_PCS:n.PRODUCTION_PCS||0,
+    PRODUCTION_KG:n.PRODUCTION_KG||n.PRODUCED_QUANTITY||n.QTY_KG||n.QUANTITY||0,
+    PRODUCTION_PCS:(()=>{
+      const v=Number(n.PRODUCTION_PCS||n.PRODUCED_PCS||n.BAGS_PRODUCED||n.OUTPUT_PCS||n.QTY_PCS||n.BAG_PCS||n.TOTAL_PCS||n.PIECE_COUNT||n.PIECES||n.PRODUCTION_IN_PCS||n.NET_PRODUCTION_PCS||0);
+      if(v>0) return v;
+      // Scan all keys for PCS
+      for(const k of Object.keys(n)){ if(k.includes('PCS')&&!k.includes('WASTE')&&!k.includes('PCT')){ const nv=Number(n[k]||0); if(nv>0) return nv; } }
+      return 0;
+    })(),
     PRODUCTION_METER:n.PRODUCTION_METER||n.PRODUCTION_METERS||n.METER||0,
     TOTAL_WASTE_KG:n.TOTAL_WASTE_KG||n.TOTAL_WASTE||n.TOTAL_WASTAGE_KG||totalWaste||0,
     TOTAL_WASTE_PCT:n.TOTAL_WASTE_PCT||n.TOTAL_WASTE_PERCENT||n.WASTAGE_PCT||0,
@@ -5694,7 +6082,20 @@ debugLog('ok','Auto sync patch loaded','Dashboard will render immediately and re
     const dept=V4.tabDept[tab]||val(r,['DEPARTMENT','DEPT'],'Production');
     const dateRaw=val(r,['PRODUCTION_DATE','DATE','NCR_DATE'],'');
     const prodKg=toNum(val(r,['PRODUCTION_KG','PRODUCED_QUANTITY','QTY_KG','ORDER_QTY_KG'],0));
-    const prodPcs=toNum(val(r,['PRODUCTION_PCS','PRODUCED_PCS'],0));
+    // Bag Making PCS: try all known column variants, then scan for any *PCS* key
+    const prodPcs=(()=>{
+      const directNames=['PRODUCTION_PCS','PRODUCED_PCS','BAGS_PRODUCED','OUTPUT_PCS','QTY_PCS','BAG_PCS','TOTAL_PCS','PIECE_COUNT','PIECES','PCS','PRODUCTION_IN_PCS','NET_PRODUCTION_PCS','BAG_PRODUCTION_PCS'];
+      const v2=toNum(val(r,directNames,0));
+      if(v2>0) return v2;
+      // Fallback: scan all keys for one containing PCS
+      for(const k of Object.keys(r)){
+        if(String(k).toUpperCase().includes('PCS') && !String(k).toUpperCase().includes('WASTE')){
+          const n=toNum(r[k]);
+          if(n>0) return n;
+        }
+      }
+      return 0;
+    })();
     const totalWaste = toNum(val(r,['TOTAL_WASTE_KG','TOTAL_WASTE','TOTAL_WASTAGE_KG'],'')) ||
       (toNum(val(r,['PROCESS_WASTE','PROCESS_WASTAGE_KG'],0))+toNum(val(r,['PLAIN_WASTE'],0))+toNum(val(r,['APPROVAL_WASTE','APPROVAL_WASTAGE_KG'],0))+toNum(val(r,['SHADE_CARD_WASTE'],0))+toNum(val(r,['TECHNICAL_WASTE','TECHNICAL_WASTE_KG'],0))+toNum(val(r,['TRIM_WASTE','TRIM_WASTE_KG'],0))+toNum(val(r,['EXTRA_TRIM_WASTE'],0))+toNum(val(r,['SORTING_WASTE_KG'],0))+toNum(val(r,['PUNCH_WASTE_KG'],0))+toNum(val(r,['SLITTING_WASTE_KG'],0))+toNum(val(r,['PRINTING_WASTE_KG'],0))+toNum(val(r,['LAMINATE_WASTE_KG'],0)));
     const dt = toNum(val(r,['TOTAL_TECHNICAL_DOWNTIME_MIN','TECHNICAL_DOWNTIME','DOWNTIME'],0)) ||
@@ -5796,7 +6197,7 @@ debugLog('ok','Auto sync patch loaded','Dashboard will render immediately and re
       const prodRaw={};
       for(const t of prodTabs){ try{ prodRaw[t]=await readTab('PRODUCTION_MASTER',t,5); }catch(e){ prodRaw[t]=[]; log('warn','Production tab failed',t+': '+e.message); } }
       APP.inkData=(prodRaw.INK_MASTER||[]).map(normalizeInk);
-      APP.productionData=['PRINTING_MASTER','LAMINATION_MASTER','SLITTING_MASTER','BAG_MAKING_MASTER'].flatMap(t=>(prodRaw[t]||[]).map(r=>productionNormalize(r,t))).filter(r=>r.job || r.sapSFG || r.production || r.waste || r.date);
+      APP.productionData=['PRINTING_MASTER','LAMINATION_MASTER','SLITTING_MASTER','BAG_MAKING_MASTER'].flatMap(t=>(prodRaw[t]||[]).map(r=>productionNormalize(r,t))).filter(r=>r.job || r.sapSFG || r.production || r.productionPcs || r.PRODUCTION_PCS || r.waste || r.date);
       APP.ncrData=(prodRaw.QUALITY_MASTER||[]).map(normalizeQuality).filter(r=>r.ncr || r.qty || r.holdKg || r.customerComplaint);
       APP.dispatchData=(prodRaw.DISPATCH_MASTER||[]).map(r=>Object.assign({},r,{month:monthKeyFromDate(val(r,['DATE'],''))}));
       APP.downtimeData=makeDowntimeRows(APP.productionData);
@@ -6416,8 +6817,8 @@ navigate = (function(orig){
     const ee=avg(data,'ee');
     const oee=avg(data,'oee');
     const isBag=dept==='Bag Making';
-    const prodValue=isBag?Math.round(prod).toLocaleString():r2(prod).toFixed(1);
-    const prodLabel=dept==='Printing'?'PRODUCTION KG':(isBag?'PRODUCTION PCS':'PRODUCTION KG');
+    const prodValue=isBag?(prod/1000000).toFixed(2)+'M':r2(prod).toFixed(1);
+    const prodLabel=dept==='Printing'?'PRODUCTION KG':(isBag?'PRODUCTION M PCS':'PRODUCTION KG');
     const wasteCard = dept==='Printing'
       ? metricCard('% WASTE',pct2(wastePct),'Printing technical wastage: technical waste KG / production KG × 100',wastePct<=5?'green':'red')
       : metricCard('TOTAL WASTE KG',kg1(waste),'Actual waste in KG',waste<=0?'green':'red');
@@ -6527,7 +6928,7 @@ navigate = (function(orig){
   }
   function productionKgOrPcs(r,dept){
     const prodKg=n(pick(r,['PRODUCTION_KG','PRODUCTION_IN_KG','PRODUCED_QUANTITY','QTY_KG','productionKg','production'],0));
-    const pcs=n(pick(r,['PRODUCTION_PCS','PRODUCED_PCS','PRODUCTION_QTY_PCS','PCS','productionPcs'],0));
+    const pcs=n(pick(r,['PRODUCTION_PCS','PRODUCED_PCS','PRODUCTION_QTY_PCS','PCS','productionPcs','PRODUCTION_IN_PCS','BAG_PCS','OUTPUT_PCS','BAGS_PRODUCED','TOTAL_PCS','PIECE_COUNT','PIECES'],0)) || (()=>{ for(const k of Object.keys(r)){ if(String(k).replace(/[^A-Z]/gi,'').toUpperCase().includes('PCS') && !String(k).toUpperCase().includes('WASTE')){ const v=n(r[k]); if(v>0) return v; } } return 0; })();
     return dept==='Bag Making' ? (pcs || prodKg) : prodKg;
   }
   function meters(r){ return n(pick(r,['PRODUCTION_METER','PRODUCTION_METERS','TOTAL_PRODUCTION_METER','productionMeter'],0)); }
@@ -6575,6 +6976,7 @@ navigate = (function(orig){
       if(r.productionKg>0) r.wastePercent=r2((r.waste/r.productionKg)*100);
     });
   }
+  window.normalizeLSBMRows = normalizeLSBMRows; // expose globally for dashboard
   const oldBuild=window.buildDeptRequirementKPIs;
   window.buildDeptRequirementKPIs=function(dept,data){
     normalizeLSBMRows();
@@ -6596,8 +6998,8 @@ navigate = (function(orig){
       const tons=prodKg?prodKg/1000:(prod/1000);
       replacement={label:'BAG MAKING TONS', value:r2(tons).toFixed(2), sub:'Production KG converted to tons', color:'orange'};
     }
-    const prodLabel=dept==='Bag Making'?'PRODUCTION PCS':'PRODUCTION KG';
-    const prodValue=dept==='Bag Making'?Math.round(prod).toLocaleString():r2(prod).toFixed(1);
+    const prodLabel=dept==='Bag Making'?'PRODUCTION M PCS':'PRODUCTION KG';
+    const prodValue=dept==='Bag Making'?(prod/1000000).toFixed(2)+'M':r2(prod).toFixed(1);
     return `<div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
       ${metricCard(prodLabel,prodValue,FILTER_STATE?.label||APP.currentMonth,'cyan')}
       ${metricCard('PRODUCTION METERS',Math.round(meterTotal).toLocaleString(),'Actual production meters','green')}
@@ -8048,7 +8450,7 @@ window.renderDeptRows = function(data, dept){
       const head = document.querySelector('#dept-tab-content thead tr');
       if(head && window.DEPT_DETAIL_FIELDS && DEPT_DETAIL_FIELDS[dept]){
         head.innerHTML = DEPT_DETAIL_FIELDS[dept].map(f=>{
-          const lbl = f==='EE_PCT'?'%EE':f==='OEE_PCT'?'%OEE':f.replace(/_/g,' ');
+          const lbl = f==='EE_PCT'?'%EE':f==='OEE_PCT'?'%OEE':f==='TOTAL_WASTE_PCT'?'%TOTAL WASTE':f==='AVERAGE_SPEED_MM'?'AVERAGE SPEED M/M':f.replace(/_/g,' ');
           return `<th style="white-space:nowrap">${lbl}</th>`;
         }).join('')+'<th>Action</th>';
       }
@@ -8280,6 +8682,139 @@ console.log('[UP ERP V25] Detail report fix applied — renderDeptRows direct re
   }
 
   try{ if(typeof debugLog==='function') debugLog('ok','V27 patch loaded','Full state persistence: page, ink/dept tabs, filters survive sync & reload'); }catch(e){}
+})();
+</script>
+
+<script type="text/javascript">
+// ============================================================
+// BAG MAKING KPI FORCE-PATCH
+// Runs after every dashboard render and directly force-updates
+// the Bag Making KPI card value from raw APP.productionData
+// using every possible field name — no normalization dependency
+// ============================================================
+(function(){
+  function getBagPcsRaw(){
+    var total = 0;
+    var rows = APP.productionData || [];
+    var month = APP.currentMonth;
+    // Get filter state
+    var fs = window.FILTER_STATE || {};
+    
+    for(var i=0; i<rows.length; i++){
+      var r = rows[i];
+      // Dept check — accept any variant of "Bag Making"
+      var dept = String(r.dept||r.DEPT||r.DEPARTMENT||r.__SOURCE_TAB||'').toLowerCase();
+      if(!dept.includes('bag')) continue;
+      
+      // Month/date filter
+      if(fs.type === 'day'){
+        var iso = r.date || r.PRODUCTION_DATE || r.DATE || '';
+        if(iso !== fs.dateFrom) continue;
+      } else if(fs.type === 'range'){
+        var iso2 = r.date || r.PRODUCTION_DATE || r.DATE || '';
+        if(!iso2 || iso2 < fs.dateFrom || iso2 > fs.dateTo) continue;
+      } else {
+        // month filter — match r.month to currentMonth
+        var rm = String(r.month||'');
+        if(rm && rm !== month) continue;
+      }
+      
+      // Extract PCS value — try every possible field
+      var v = 0;
+      // Priority 1: explicit PCS fields
+      var pcsFields = ['production','productionPcs','PRODUCTION_PCS','PRODUCED_PCS',
+        'BAGS_PRODUCED','OUTPUT_PCS','QTY_PCS','BAG_PCS','TOTAL_PCS',
+        'PIECE_COUNT','PIECES','PCS','PRODUCTION_IN_PCS','NET_PRODUCTION_PCS',
+        'BAG_PRODUCTION_PCS','PRODUCTION QTY','TOTAL_BAGS'];
+      for(var j=0; j<pcsFields.length; j++){
+        var fv = r[pcsFields[j]];
+        if(fv !== undefined && fv !== null && fv !== ''){
+          var n = parseFloat(String(fv).replace(/,/g,''));
+          if(!isNaN(n) && n > 0){ v = n; break; }
+        }
+      }
+      // Priority 2: scan ALL keys for anything with PCS in name
+      if(!v){
+        var keys = Object.keys(r);
+        for(var k=0; k<keys.length; k++){
+          var ku = keys[k].toUpperCase();
+          if((ku.indexOf('PCS')>=0 || ku.indexOf('PIECE')>=0 || ku.indexOf('BAGS')>=0) 
+             && ku.indexOf('WASTE')<0 && ku.indexOf('PCT')<0){
+            var kv = parseFloat(String(r[keys[k]]||'').replace(/,/g,''));
+            if(!isNaN(kv) && kv > 100){ // >100 to avoid small waste counts
+              v = kv; break;
+            }
+          }
+        }
+      }
+      total += v;
+    }
+    return total;
+  }
+
+  function formatBagPcs(n){
+    if(n >= 1000000) return (n/1000000).toFixed(2) + 'M';
+    if(n >= 1000)    return Math.round(n/1000) + 'K';
+    return String(Math.round(n));
+  }
+
+  function patchBagCard(){
+    if(APP.currentPage !== 'dashboard') return;
+    var pcs = getBagPcsRaw();
+    if(pcs <= 0) return; // don't overwrite if still 0 (data not loaded yet)
+    
+    // Find the Bag Making KPI card
+    var cards = document.querySelectorAll('.kpi-card');
+    for(var i=0; i<cards.length; i++){
+      var lbl = cards[i].querySelector('.kpi-label');
+      if(lbl && lbl.textContent.toLowerCase().indexOf('bag') >= 0){
+        // Update value
+        var valEl = cards[i].querySelector('.kpi-value');
+        if(valEl) valEl.textContent = formatBagPcs(pcs);
+        // Update target text
+        var tgtEl = cards[i].querySelector('.kpi-target');
+        if(tgtEl) tgtEl.innerHTML = 'Target: <span>7.00M PCS</span>';
+        // Update badge
+        var target = 7000000;
+        var badgeEl = cards[i].querySelector('.kpi-badge');
+        if(badgeEl){
+          var pct = Math.abs(((pcs/target)*100)-100).toFixed(1);
+          if(pcs >= target){
+            badgeEl.className = 'kpi-badge up';
+            badgeEl.textContent = '▲ ' + pct + '%';
+          } else {
+            badgeEl.className = 'kpi-badge down';
+            badgeEl.textContent = '▼ ' + pct + '%';
+          }
+        }
+        // Update progress bar
+        var bar = cards[i].querySelector('.kpi-progress-bar');
+        if(bar) bar.style.width = Math.min((pcs/target)*100, 100).toFixed(0) + '%';
+        break;
+      }
+    }
+  }
+
+  // Wrap navigate to patch after dashboard renders
+  var _origNavBag = window.navigate;
+  window.navigate = function(page){
+    var result = _origNavBag.apply(this, arguments);
+    if(page === 'dashboard') setTimeout(patchBagCard, 100);
+    return result;
+  };
+
+  // Also patch after every sync
+  var _origSyncBag = window.syncAllSheets;
+  if(typeof _origSyncBag === 'function'){
+    window.syncAllSheets = async function(){
+      var r = await _origSyncBag.apply(this, arguments);
+      if(APP.currentPage === 'dashboard') setTimeout(patchBagCard, 200);
+      return r;
+    };
+  }
+
+  // Patch on page load too
+  window.addEventListener('load', function(){ setTimeout(patchBagCard, 1000); });
 })();
 </script>
 </html>
